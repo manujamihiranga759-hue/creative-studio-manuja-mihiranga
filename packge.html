@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Studio | Photography &amp; Event Packages</title>
+
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            studio: {
+              bg: '#080808',
+              card: '#121212',
+              elevated: '#18181b',
+              gold: '#f59e0b',
+              goldLight: '#fbbf24',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- SheetJS (xlsx.full.min.js) via CDN for parsing .xlsx, .xls, and .csv in the browser -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body class="bg-[#080808] text-zinc-100 font-sans antialiased overflow-x-hidden selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 bg-[#080808]/85 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-black font-bold shadow-lg shadow-amber-500/20">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+          </svg>
+        </div>
+        <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-amber-400 transition-colors">
+          Creative Studio
+        </span>
+      </a>
+
+      <!-- Dynamic Category Jump Links (Desktop) -->
+      <nav id="header-nav" aria-label="Package Categories" class="hidden lg:flex items-center gap-1 overflow-x-auto max-w-2xl no-scrollbar">
+        <!-- Populated dynamically via JS -->
+      </nav>
+
+      <!-- Actions: Quick Upload Trigger + Primary Book Now CTA -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <label for="header-file-input" title="Load a different .xlsx or .csv file" class="cursor-pointer hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-zinc-200 bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 transition-colors">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+          </svg>
+          <span>Load Sheet</span>
+          <input id="header-file-input" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+        </label>
+
+        <a id="header-book-btn" href="https://wa.me/94726286004?text=Hi%20Creative%20Studio!%20I%20would%20like%20to%20inquire%20about%20booking%20a%20photography%20session." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-md shadow-amber-500/15 transition-all">
+          <span>Book Now</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="min-h-screen">
+    <!-- Compact Hero Section -->
+    <section class="relative border-b border-zinc-800/70 bg-gradient-to-b from-zinc-900/40 via-[#080808] to-[#080808] pt-10 pb-8 sm:pt-14 sm:pb-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-medium mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span>2026 Photography &amp; Cinematography Packages</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white max-w-3xl mx-auto leading-tight">
+          Timeless Frames for Every Milestone
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+          Transparent, tailored coverage for birthdays, graduations, engagements, puberty ceremonies, and private events. Select your package to reserve your date directly on WhatsApp.
+        </p>
+
+        <!-- Dynamic Category Filter Pills -->
+        <div id="filter-bar-wrapper" class="mt-7 hidden">
+          <div id="category-filters" role="tablist" aria-label="Filter packages by category" class="flex flex-wrap items-center justify-center gap-2">
+            <!-- Filter pills injected dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+      <!-- Active Data Source Status Banner (Shown in Preview/Fallback Mode) -->
+      <div id="source-banner" class="hidden mb-8 rounded-xl bg-zinc-900/80 border border-zinc-800 px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-zinc-300">
+          <span id="source-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+          <span id="source-status-text">Showing built-in studio packages. Load your Excel sheet to preview live updates.</span>
+        </div>
+        <label for="banner-file-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700 transition-colors shrink-0">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+          </svg>
+          <span>Load Excel File (.xlsx / .csv)</span>
+          <input id="banner-file-input" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+        </label>
+      </div>
+
+      <!-- Fallback Dropzone (Shown if fetch fails and no fallback data or user wants to drop file) -->
+      <div id="fallback-dropzone" class="hidden mb-10">
+        <div id="drop-area" class="relative rounded-2xl border-2 border-dashed border-zinc-700 hover:border-amber-500/70 bg-zinc-900/40 hover:bg-zinc-900/70 transition-all p-6 sm:p-8 text-center cursor-pointer">
+          <input id="dropzone-file-input" type="file" accept=".xlsx,.xls,.csv" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+          <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mx-auto mb-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+          </div>
+          <h2 class="text-base sm:text-lg font-semibold text-white">Load Excel File (.xlsx / .csv)</h2>
+          <p class="mt-1 text-xs sm:text-sm text-zinc-400 max-w-md mx-auto">
+            Could not auto-fetch <code class="text-amber-400/90 bg-zinc-800 px-1.5 py-0.5 rounded text-xs">SHEET_SOURCE_URL</code> (common when opening locally via <code class="text-zinc-300">file://</code>). Drag &amp; drop or click here to select your spreadsheet.
+          </p>
+        </div>
+      </div>
+
+      <!-- Loading Skeleton State -->
+      <div id="loading-state" class="space-y-12" aria-live="polite">
+        <div class="flex items-center justify-center gap-3 text-sm text-zinc-400 py-2">
+          <svg class="w-5 h-5 text-amber-400 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          <span>Loading studio packages from spreadsheet...</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-2xl bg-[#121212] border border-zinc-800/80 p-6 h-80 animate-pulse flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="h-4 w-20 bg-zinc-800 rounded"></div>
+              <div class="h-8 w-36 bg-zinc-800 rounded"></div>
+              <div class="space-y-2 pt-4">
+                <div class="h-3 w-full bg-zinc-800/70 rounded"></div>
+                <div class="h-3 w-5/6 bg-zinc-800/70 rounded"></div>
+                <div class="h-3 w-4/6 bg-zinc-800/70 rounded"></div>
+              </div>
+            </div>
+            <div class="h-10 w-full bg-zinc-800 rounded-xl"></div>
+          </div>
+          <div class="rounded-2xl bg-[#121212] border border-amber-500/30 p-6 h-80 animate-pulse flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="h-4 w-24 bg-zinc-800 rounded"></div>
+              <div class="h-8 w-40 bg-zinc-800 rounded"></div>
+              <div class="space-y-2 pt-4">
+                <div class="h-3 w-full bg-zinc-800/70 rounded"></div>
+                <div class="h-3 w-5/6 bg-zinc-800/70 rounded"></div>
+                <div class="h-3 w-4/6 bg-zinc-800/70 rounded"></div>
+              </div>
+            </div>
+            <div class="h-10 w-full bg-zinc-800 rounded-xl"></div>
+          </div>
+          <div class="rounded-2xl bg-[#121212] border border-zinc-800/80 p-6 h-80 animate-pulse flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="h-4 w-20 bg-zinc-800 rounded"></div>
+              <div class="h-8 w-36 bg-zinc-800 rounded"></div>
+              <div class="space-y-2 pt-4">
+                <div class="h-3 w-full bg-zinc-800/70 rounded"></div>
+                <div class="h-3 w-5/6 bg-zinc-800/70 rounded"></div>
+                <div class="h-3 w-4/6 bg-zinc-800/70 rounded"></div>
+              </div>
+            </div>
+            <div class="h-10 w-full bg-zinc-800 rounded-xl"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error Alert (Only shown if a loaded file has invalid structure) -->
+      <div id="error-alert" class="hidden mb-8 rounded-xl bg-red-950/40 border border-red-800/60 p-4 text-sm text-red-200">
+        <p class="font-semibold text-red-100">Unable to parse spreadsheet</p>
+        <p id="error-message" class="mt-1 text-red-300/90"></p>
+      </div>
+
+      <!-- Dynamic Packages Container -->
+      <div id="packages-container" class="space-y-16 sm:space-y-20">
+        <!-- Category sections & pricing cards injected dynamically -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Studio Footer -->
+  <footer class="border-t border-zinc-800/80 bg-[#050505] text-zinc-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        <!-- Studio Info -->
+        <div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-black font-bold">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+              </svg>
+            </div>
+            <span class="font-serif text-lg font-bold text-white">Creative Studio</span>
+          </div>
+          <p class="mt-3 text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-xs">
+            Capturing authentic emotions, milestone celebrations, and editorial portraits with cinematic precision.
+          </p>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="space-y-2 text-xs sm:text-sm">
+          <h3 class="text-white font-semibold uppercase tracking-wider text-xs">Bookings &amp; Inquiries</h3>
+          <p>WhatsApp / Hotline: <a href="https://wa.me/947XXXXXXXX" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">+94 7X XXX XXXX</a></p>
+          <p>Email: <a href="mailto:bookings@creativestudio.lk" class="text-zinc-300 hover:text-white transition-colors">bookings@creativestudio.lk</a></p>
+          <p>Studio Hours: Daily, 9:00 AM – 7:00 PM</p>
+        </div>
+
+        <!-- Social & Quick Links -->
+        <div class="space-y-3 text-xs sm:text-sm">
+          <h3 class="text-white font-semibold uppercase tracking-wider text-xs">Follow Our Work</h3>
+          <div class="flex items-center gap-3">
+            <a href="#instagram" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 hover:text-amber-400 flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#facebook" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 hover:text-amber-400 flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+            </a>
+            <a href="#youtube" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 hover:text-amber-400 flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+          <p class="text-xs text-zinc-500 pt-1">
+            All packages can be customized with custom album prints &amp; framing add-ons.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>&copy; <span id="footer-year"></span> Creative Studio. All rights reserved.</p>
+        <p>Powered by live spreadsheet pricing</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * ============================================================================
+     * CREATIVE STUDIO — SPREADSHEET CONFIGURATION
+     * ============================================================================
+     * 1. SHEET_SOURCE_URL:
+     *    - For a hosted Excel file in the same folder: "./packages.xlsx" (or "./Untitled spreadsheet (1).xlsx")
+     *    - For a live Google Sheet: File -> Share -> Publish to web -> CSV -> Paste the link here:
+     *      e.g. "https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?output=csv"
+     *
+     * 2. WHATSAPP_NUMBER:
+     *    - Replace "947XXXXXXXX" with your studio's WhatsApp number (country code + number, no '+' or spaces).
+     *
+     * 3. CURRENCY_PREFIX:
+     *    - Prepended to numeric/formatted prices if not already present (e.g., "Rs. ").
+     * ============================================================================
+     */
+    const SHEET_SOURCE_URL = "./packages.xlsx";
+    const WHATSAPP_NUMBER = "947XXXXXXXX";
+    const CURRENCY_PREFIX = "Rs. ";
+
+    /**
+     * Built-in snapshot matching your spreadsheet so the page looks great out-of-the-box
+     * even before uploading a file locally, while still displaying the local file uploader.
+     */
+    const DEFAULT_FALLBACK_ROWS = [
+      ["BIRTHDAY PRE SHOOT 01"],
+      ["Feature", "Basic", "Plus", "Pro"],
+      ["All Photos With collage", true, true, true],
+      ["Short video", true, true, false],
+      ["With 10'15 frame", false, false, true],
+      ["With 12'18 frame", false, false, true],
+      ["PRICE", "13,000/=", "17,000/=", "20,000/="],
+      [],
+      ["BIRTHDAY PRE SHOOT 02"],
+      ["Feature", "Basic", "Plus", "Pro"],
+      ["All Photos collage", true, true, true],
+      ["Short video", true, true, true],
+      ["With 10'15 frame", false, true, false],
+      ["With 12'18 frame", false, false, true],
+      ["PRICE", "25,000/=", "30,000/=", "37,000/="],
+      [],
+      ["PRE SHOOT AND EVENT"],
+      ["Feature", "Basic", "Plus", "Pro"],
+      ["All Photos", true, true, true],
+      ["Short video", false, true, true],
+      ["With 10'15 frame", false, false, true],
+      ["With 12'18 frame", false, false, true],
+      ["PRICE", "17,000/=", "25,000/=", "30,000/="],
+      [],
+      ["BIRTHDAY FUNCTION"],
+      ["Feature", "Basic", "Plus", "Pro"],
+      ["All Photos collage", true, true, true],
+      ["Short video", true, true, true],
+      ["1 Hour 2 locations with family photo", true, false, false],
+      ["2 Hour 3 locations with family photo", false, true, false],
+      ["3 Hour 4 locations with family photo", false, false, false],
+      ["With 10'15 frame", false, false, true],
+      ["With 12'18 frame", false, false, false],
+      ["PRICE", "10,000/=", "12,000/=", "18,000/="],
+      [],
+      ["GRADUATION"],
+      ["Feature", "Basic", "Plus", "Pro"],
+      ["All Photos With collage", true, true, true],
+      ["Short video", true, true, false],
+      ["With 10'15 frame", false, false, false],
+      ["With 12'18 frame", false, false, true],
+      ["PRICE", "13,000/=", "15,000/=", "20,000/="],
+      [],
+      ["CASUAL SHOOT"],
+      ["Feature", "Basic", "Plus", "Pro"],
+      ["Morning section coverage", true, true, true],
+      ["Night function Coverage", true, true, false],
+      ["With 10'15 frame", false, true, false],
+      ["With 12'18 frame", false, false, true],
+      ["PRICE", "25,000/=", "30,000/=", "35,000/="],
+      [],
+      ["PUBERTY CEREMONY"],
+      ["Feature", "Basic", "Plus", "Pro"],
+      ["Morning section coverage", true, true, true],
+      ["Ceremony Coverage", true, true, true],
+      ["With 10'15 frame", false, true, false],
+      ["With 16'24 frame", false, false, true],
+      ["PRICE", "25,000/=", "30,000/=", "37,000/="],
+      [],
+      ["ENGAGEMENTS"],
+      ["Feature", "Basic", "Plus", "Pro"],
+      ["1-3 Hours", true, false, false],
+      ["1-5 Hours", false, true, false],
+      ["1-8 Hours", false, false, true],
+      ["All photos", true, true, true],
+      ["PRICE", "20,000/=", "25,000/=", "35,000/="],
+      [],
+      ["EVENTS"],
+      ["Feature", "Basic", "Plus", "Pro"],
+      ["Full Event Coverage", true, true, true],
+      ["One Camera", true, true, false],
+      ["Two Camera", false, true, false],
+      ["Three Camera", false, false, true],
+      ["Drone shots", true, true, true],
+      ["Short Highlight video with mobile", true, true, false],
+      ["Short Highlight video with camera", false, false, true],
+      ["PRICE", "28,000/=", "35,000/=", "50,000/="]
+    ];
+
+    // State
+    let parsedCategories = [];
+    let activeCategoryFilter = "ALL";
+
+    // DOM Elements
+    const loadingState = document.getElementById("loading-state");
+    const packagesContainer = document.getElementById("packages-container");
+    const headerNav = document.getElementById("header-nav");
+    const filterBarWrapper = document.getElementById("filter-bar-wrapper");
+    const categoryFilters = document.getElementById("category-filters");
+    const fallbackDropzone = document.getElementById("fallback-dropzone");
+    const sourceBanner = document.getElementById("source-banner");
+    const sourceStatusText = document.getElementById("source-status-text");
+    const sourceDot = document.getElementById("source-dot");
+    const errorAlert = document.getElementById("error-alert");
+    const errorMessage = document.getElementById("error-message");
+
+    // Set current year in footer
+    document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+    /**
+     * Normalizes spreadsheet cell truthy/falsy values into strict booleans.
+     */
+    function normalizeBoolean(val) {
+      if (typeof val === "boolean") return val;
+      if (typeof val === "number") return val === 1;
+      if (val === null || val === undefined) return false;
+      const str = String(val).trim().toLowerCase();
+      return ["true", "yes", "y", "1", "✓", "✔", "x", "included"].includes(str);
+    }
+
+    /**
+     * Formats tier names cleanly (e.g., "pro" -> "Pro", "Basic" -> "Basic").
+     */
+    function formatTierName(name) {
+      const clean = String(name || "").trim();
+      if (!clean) return "Tier";
+      return clean.charAt(0).toUpperCase() + clean.slice(1);
+    }
+
+    /**
+     * Formats price cell strings cleanly (e.g., "13,000/=" -> "Rs. 13,000/=").
+     */
+    function formatPrice(rawPrice) {
+      if (rawPrice === null || rawPrice === undefined) return "Contact Us";
+      const str = String(rawPrice).trim();
+      if (!str) return "Contact Us";
+      if (/^(rs\.?|lkr|\$|€|£)/i.test(str)) return str;
+      if (typeof rawPrice === "number") {
+        return `${CURRENCY_PREFIX}${rawPrice.toLocaleString()}/=`;
+      }
+      return `${CURRENCY_PREFIX}${str}`;
+    }
+
+    /**
+     * Creates a URL-safe slug for section IDs and jump links.
+     */
+    function slugify(text, index) {
+      const base = String(text)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+      return base ? `cat-${base}-${index}` : `cat-section-${index}`;
+    }
+
+    /**
+     * Smart Table Structure Parser:
+     * Scans a 2D array of rows from Sheet1, detects every "Feature" header row,
+     * looks upward for the closest category title row, extracts dynamic tier columns,
+     * collects feature rows, and captures the "PRICE" row at the bottom of each block.
+     */
+    function parseSheetRows(rows) {
+      const categories = [];
+      let lastStandaloneTitle = null;
+
+      for (let r = 0; r < rows.length; r++) {
+        const row = rows[r] || [];
+        const firstCell = row[0] !== null && row[0] !== undefined ? String(row[0]).trim() : "";
+        const nonEmptyCells = row
+          .map((cell, idx) => ({ val: cell !== null && cell !== undefined ? String(cell).trim() : "", idx }))
+          .filter((item) => item.val !== "");
+
+        if (nonEmptyCells.length === 0) continue;
+
+        // Detect a table header row where Column A is "Feature" (case-insensitive)
+        if (firstCell.toLowerCase() === "feature") {
+          // Determine dynamic tier columns (Column B onward)
+          const tiers = [];
+          for (let c = 1; c < row.length; c++) {
+            const tierHeader = row[c] !== null && row[c] !== undefined ? String(row[c]).trim() : "";
+            if (tierHeader !== "") {
+              tiers.push({
+                colIndex: c,
+                name: formatTierName(tierHeader)
+              });
+            }
+          }
+
+          if (tiers.length === 0) continue;
+
+          // Look upward (up to 5 non-empty rows back) for the category title row
+          let categoryTitle = lastStandaloneTitle;
+          for (let back = r - 1; back >= Math.max(0, r - 6); back--) {
+            const prevRow = rows[back] || [];
+            const prevFirst = prevRow[0] !== null && prevRow[0] !== undefined ? String(prevRow[0]).trim() : "";
+            if (!prevFirst) continue;
+            // Stop if we hit the previous table's PRICE row or another Feature row
+            if (prevFirst.toLowerCase() === "price" || prevFirst.toLowerCase() === "feature") {
+              break;
+            }
+            categoryTitle = prevFirst;
+            break;
+          }
+
+          if (!categoryTitle) {
+            categoryTitle = `Package Collection ${categories.length + 1}`;
+          }
+
+          // Parse feature rows until we reach the "PRICE" row or next category block
+          const features = [];
+          let prices = tiers.map(() => "Contact Us");
+          let nextRowIndex = r + 1;
+
+          for (let f = r + 1; f < rows.length; f++) {
+            const fRow = rows[f] || [];
+            const fFirst = fRow[0] !== null && fRow[0] !== undefined ? String(fRow[0]).trim() : "";
+            const fHasAnyContent = fRow.some((cell) => cell !== null && cell !== undefined && String(cell).trim() !== "");
+
+            if (!fHasAnyContent) {
+              nextRowIndex = f;
+              continue;
+            }
+
+            if (fFirst.toLowerCase() === "price") {
+              prices = tiers.map((t) => formatPrice(fRow[t.colIndex]));
+              nextRowIndex = f;
+              break;
+            }
+
+            // Guard: if a new block starts without an explicit PRICE row
+            if (fFirst.toLowerCase() === "feature") {
+              nextRowIndex = f - 1;
+              break;
+            }
+
+            // Check if this row is actually a standalone title for a subsequent block (no boolean/tier values)
+            const hasTierValues = tiers.some((t) => {
+              const cellVal = fRow[t.colIndex];
+              return cellVal !== null && cellVal !== undefined && String(cellVal).trim() !== "";
+            });
+
+            if (!hasTierValues && fFirst) {
+              // Empty trailing title (e.g., a category header with no table yet)
+              nextRowIndex = f - 1;
+              break;
+            }
+
+            if (fFirst) {
+              features.push({
+                label: fFirst,
+                included: tiers.map((t) => normalizeBoolean(fRow[t.colIndex]))
+              });
+            }
+            nextRowIndex = f;
+          }
+
+          // Only add complete tables that have at least one feature or price
+          if (features.length > 0) {
+            categories.push({
+              id: slugify(categoryTitle, categories.length + 1),
+              title: categoryTitle,
+              tiers: tiers.map((t, idx) => ({
+                name: t.name,
+                price: prices[idx],
+                // Highlight "Plus" tier (or middle tier when 3 tiers exist)
+                isPopular:
+                  t.name.toLowerCase() === "plus" ||
+                  (tiers.length === 3 && idx === 1 && !tiers.some((x) => x.name.toLowerCase() === "plus"))
+              })),
+              features
+            });
+          }
+
+          lastStandaloneTitle = null;
+          r = nextRowIndex;
+        } else if (firstCell.toLowerCase() !== "price") {
+          // Track standalone header rows above a Feature table
+          lastStandaloneTitle = firstCell;
+        }
+      }
+
+      return categories;
+    }
+
+    /**
+     * Parses an ArrayBuffer using SheetJS and extracts rows from the first sheet.
+     */
+    function parseWorkbookBuffer(arrayBuffer) {
+      const workbook = XLSX.read(arrayBuffer, { type: "array" });
+      const firstSheetName = workbook.SheetNames[0];
+      if (!firstSheetName) {
+        throw new Error("The uploaded workbook contains no sheets.");
+      }
+      const worksheet = workbook.Sheets[firstSheetName];
+      const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: null });
+      return parseSheetRows(rows);
+    }
+
+    /**
+     * Builds a pre-filled WhatsApp booking URL for a specific category, tier, and price.
+     */
+    function buildWhatsAppUrl(categoryTitle, tierName, priceText) {
+      const cleanNumber = WHATSAPP_NUMBER.replace(/[^0-9]/g, "");
+      const message =
+        `Hello Creative Studio! 👋\n` +
+        `I would like to book the following photography package:\n\n` +
+        `• *Category:* ${categoryTitle}\n` +
+        `• *Package Tier:* ${tierName}\n` +
+        `• *Price:* ${priceText}\n\n` +
+        `Please let me know your available dates and booking details.`;
+      return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    /**
+     * Escapes HTML special characters to prevent injection from spreadsheet strings.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /**
+     * Renders header jump links, category filter pills, and package sections.
+     */
+    function renderApp(categories) {
+      parsedCategories = categories;
+      loadingState.classList.add("hidden");
+      errorAlert.classList.add("hidden");
+
+      if (!categories || categories.length === 0) {
+        packagesContainer.innerHTML = "";
+        errorMessage.textContent =
+          "No valid package tables were detected. Ensure your sheet has a category title row followed by a header row starting with 'Feature' and a bottom row starting with 'PRICE'.";
+        errorAlert.classList.remove("hidden");
+        return;
+      }
+
+      // 1. Render Header Category Jump Links
+      headerNav.innerHTML = categories
+        .map(
+          (cat) => `
+          <a href="#${cat.id}"
+             onclick="selectCategoryFilter('ALL')"
+             class="px-2.5 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-amber-400 hover:bg-zinc-900 whitespace-nowrap transition-colors">
+            ${escapeHtml(cat.title)}
+          </a>
+        `
+        )
+        .join("");
+
+      // 2. Render Category Filter Pills
+      filterBarWrapper.classList.remove("hidden");
+      renderFilterPills();
+
+      // 3. Render Package Sections
+      renderPackageSections();
+    }
+
+    /**
+     * Renders the interactive filter pills in the hero section.
+     */
+    function renderFilterPills() {
+      const allActive = activeCategoryFilter === "ALL";
+      const allBtn = `
+        <button
+          type="button"
+          onclick="selectCategoryFilter('ALL')"
+          class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
+            allActive
+              ? "bg-amber-500 text-zinc-950 font-semibold shadow-md shadow-amber-500/20"
+              : "bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-800 border border-zinc-800"
+          }">
+          All Packages (${parsedCategories.length})
+        </button>
+      `;
+
+      const catBtns = parsedCategories
+        .map((cat) => {
+          const isActive = activeCategoryFilter === cat.id;
+          return `
+            <button
+              type="button"
+              onclick="selectCategoryFilter('${cat.id}')"
+              class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                isActive
+                  ? "bg-amber-500 text-zinc-950 font-semibold shadow-md shadow-amber-500/20"
+                  : "bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-800 border border-zinc-800"
+              }">
+              ${escapeHtml(cat.title)}
+            </button>
+          `;
+        })
+        .join("");
+
+      categoryFilters.innerHTML = allBtn + catBtns;
+    }
+
+    /**
+     * Updates active filter and re-renders visible category sections.
+     */
+    window.selectCategoryFilter = function (categoryId) {
+      activeCategoryFilter = categoryId;
+      renderFilterPills();
+      renderPackageSections();
+    };
+
+    /**
+     * Renders the pricing cards grid for each visible category.
+     */
+    function renderPackageSections() {
+      const visibleCategories =
+        activeCategoryFilter === "ALL"
+          ? parsedCategories
+          : parsedCategories.filter((c) => c.id === activeCategoryFilter);
+
+      packagesContainer.innerHTML = visibleCategories
+        .map((category, idx) => {
+          const tierCount = category.tiers.length;
+          // Responsive grid supporting 3 tiers by default, or scaling cleanly if more tiers exist
+          const gridColsClass =
+            tierCount === 1
+              ? "grid-cols-1 max-w-md mx-auto"
+              : tierCount === 2
+              ? "grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto"
+              : tierCount === 4
+              ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+              : "grid-cols-1 md:grid-cols-3";
+
+          const cardsHtml = category.tiers
+            .map((tier, tierIdx) => {
+              const whatsappHref = buildWhatsAppUrl(category.title, tier.name, tier.price);
+              const isPopular = tier.isPopular;
+
+              const featuresListHtml = category.features
+                .map((feat) => {
+                  const isIncluded = feat.included[tierIdx];
+                  if (isIncluded) {
+                    return `
+                      <li class="flex items-start gap-3 text-sm text-zinc-100">
+                        <span class="mt-0.5 w-5 h-5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 text-xs font-bold" aria-hidden="true">✓</span>
+                        <span class="leading-snug">${escapeHtml(feat.label)}</span>
+                      </li>
+                    `;
+                  } else {
+                    return `
+                      <li class="flex items-start gap-3 text-sm text-zinc-500">
+                        <span class="mt-0.5 w-5 h-5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-600 flex items-center justify-center shrink-0 text-xs" aria-hidden="true">✕</span>
+                        <span class="leading-snug line-through decoration-zinc-700">${escapeHtml(feat.label)}</span>
+                      </li>
+                    `;
+                  }
+                })
+                .join("");
+
+              return `
+                <article class="relative flex flex-col justify-between rounded-2xl p-6 sm:p-7 transition-all duration-200 ${
+                  isPopular
+                    ? "bg-gradient-to-b from-[#1a1610] via-[#141414] to-[#121212] border-2 border-amber-500/70 shadow-2xl shadow-amber-500/10 md:-translate-y-1.5"
+                    : "bg-[#121212] border border-zinc-800/90 hover:border-zinc-700"
+                }">
+                  ${
+                    isPopular
+                      ? `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-amber-500 text-zinc-950 text-[11px] font-bold uppercase tracking-wider shadow-md whitespace-nowrap">
+                          Most Popular
+                        </div>`
+                      : ""
+                  }
+
+                  <div>
+                    <!-- Tier Header -->
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-lg font-bold tracking-wide uppercase ${
+                        isPopular ? "text-amber-400" : "text-white"
+                      }">
+                        ${escapeHtml(tier.name)}
+                      </h3>
+                      <span class="text-xs font-medium px-2.5 py-0.5 rounded-md ${
+                        isPopular
+                          ? "bg-amber-500/15 text-amber-300 border border-amber-500/20"
+                          : "bg-zinc-900 text-zinc-400 border border-zinc-800"
+                      }">
+                        Tier 0${tierIdx + 1}
+                      </span>
+                    </div>
+
+                    <!-- Price Display -->
+                    <div class="mt-4 pb-5 border-b border-zinc-800/80">
+                      <div class="flex items-baseline gap-1.5">
+                        <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                          ${escapeHtml(tier.price)}
+                        </span>
+                      </div>
+                      <p class="mt-1 text-xs text-zinc-400">Complete package rate • No hidden fees</p>
+                    </div>
+
+                    <!-- Feature Checklist -->
+                    <ul class="mt-5 space-y-3.5">
+                      ${featuresListHtml}
+                    </ul>
+                  </div>
+
+                  <!-- CTA Button -->
+                  <div class="mt-8 pt-4">
+                    <a href="${whatsappHref}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all ${
+                         isPopular
+                           ? "bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20"
+                           : "bg-zinc-800/90 hover:bg-zinc-700 text-white border border-zinc-700/80"
+                       }">
+                      <span>Select Package</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                      </svg>
+                    </a>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+
+          return `
+            <section id="${category.id}" class="scroll-mt-24">
+              <!-- Category Section Heading -->
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-7 pb-3 border-b border-zinc-800/70">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-widest text-amber-400/90">
+                    Collection 0${idx + 1}
+                  </span>
+                  <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight mt-0.5">
+                    ${escapeHtml(category.title)}
+                  </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-zinc-400">
+                  ${category.tiers.map((t) => escapeHtml(t.name)).join(" • ")}
+                </p>
+              </div>
+
+              <!-- Tier Cards Grid -->
+              <div class="grid ${gridColsClass} gap-6 lg:gap-8 items-stretch">
+                ${cardsHtml}
+              </div>
+            </section>
+          `;
+        })
+        .join("");
+    }
+
+    /**
+     * Handles user-selected .xlsx, .xls, or .csv files from any file input or dropzone.
+     */
+    function handleLocalFileUpload(file) {
+      if (!file) return;
+      loadingState.classList.remove("hidden");
+      errorAlert.classList.add("hidden");
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const categories = parseWorkbookBuffer(e.target.result);
+          activeCategoryFilter = "ALL";
+          renderApp(categories);
+
+          // Update status banner to confirm custom file loaded
+          fallbackDropzone.classList.add("hidden");
+          sourceBanner.classList.remove("hidden");
+          sourceDot.className = "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
+          sourceStatusText.innerHTML = `Loaded live preview from <strong class="text-white">${escapeHtml(file.name)}</strong> (${categories.length} categories detected).`;
+        } catch (err) {
+          loadingState.classList.add("hidden");
+          errorMessage.textContent = err.message || "Invalid spreadsheet file format.";
+          errorAlert.classList.remove("hidden");
+        }
+      };
+      reader.onerror = function () {
+        loadingState.classList.add("hidden");
+        errorMessage.textContent = "Failed to read the selected file from disk.";
+        errorAlert.classList.remove("hidden");
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // Bind all file inputs (Header, Banner, and Dropzone)
+    ["header-file-input", "banner-file-input", "dropzone-file-input"].forEach((id) => {
+      const input = document.getElementById(id);
+      if (input) {
+        input.addEventListener("change", (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handleLocalFileUpload(e.target.files[0]);
+            e.target.value = ""; // Allow re-selecting the same file after edits
+          }
+        });
+      }
+    });
+
+    // Drag-and-drop visual feedback on fallback dropzone
+    const dropArea = document.getElementById("drop-area");
+    if (dropArea) {
+      ["dragenter", "dragover"].forEach((evt) => {
+        dropArea.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropArea.classList.add("border-amber-400", "bg-zinc-900");
+        });
+      });
+      ["dragleave", "drop"].forEach((evt) => {
+        dropArea.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropArea.classList.remove("border-amber-400", "bg-zinc-900");
+        });
+      });
+    }
+
+    /**
+     * Initializer: Attempts to auto-fetch SHEET_SOURCE_URL.
+     * If fetch fails (e.g., opened locally via file:// or file not yet placed),
+     * displays the sleek file uploader and renders the built-in studio preview.
+     */
+    async function initStudioPackages() {
+      try {
+        if (!SHEET_SOURCE_URL) {
+          throw new Error("No SHEET_SOURCE_URL configured.");
+        }
+
+        const response = await fetch(SHEET_SOURCE_URL);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} while fetching ${SHEET_SOURCE_URL}`);
+        }
+
+        const buffer = await response.arrayBuffer();
+        const categories = parseWorkbookBuffer(buffer);
+        renderApp(categories);
+      } catch (err) {
+        // Fallback mode: Show local file uploader + render built-in studio dataset
+        fallbackDropzone.classList.remove("hidden");
+        sourceBanner.classList.remove("hidden");
+        const fallbackCategories = parseSheetRows(DEFAULT_FALLBACK_ROWS);
+        renderApp(fallbackCategories);
+      }
+    }
+
+    // Boot application on DOM ready
+    document.addEventListener("DOMContentLoaded", initStudioPackages);
+  </script>
+</body>
+</html>
